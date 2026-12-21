@@ -1,0 +1,3 @@
+const base = location.pathname.split('/')[1];        // erstes Segment = Repo
+const path = location.pathname.slice(base.length + 1);
+location.replace('/' + base + '/?node=' + encodeURIComponent(path));
