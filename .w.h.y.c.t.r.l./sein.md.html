@@ -1,1 +1,12 @@
-
+// index.html, statt nur console.log
+function pos(node, n){           // n = 81 oder 729
+  let h = 0;
+  for (const ch of node) h = (h*31 + ch.codePointAt(0)) >>> 0;
+  return h % n;                  // 3x3 / 9x9 / 27er-Raum, keine anderen Bezüge
+}
+const n = new URLSearchParams(location.search).get('node');
+if (n) {
+  const p81 = pos(n, 81), p729 = pos(n, 729);
+  console.log('RECALL', n, '→ Zelle', p81, 'r='+(p81/9|0), 'c='+(p81%9), '· 729:', p729);
+  document.querySelectorAll('.cell')?.classList.add('recall');
+}
