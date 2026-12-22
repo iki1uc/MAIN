@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8">
+<title>2 PULL.pyramide</title>
+<body style="background:#000;color:#6cf;font-family:monospace">
+<h1>PYRAMIDE</h1>
+<pre>
+        PULL
+      ROOT AIV
+    backward allOUT
+  ma2 return · ma3 collect
+Zone 2 · Pipeline 0
+</pre>
+<pre id="out"></pre>
+<script>
+const MAIN_PULL_PYRAMIDE = {
+  pyramide:{spitze:"PULL",zone:2,einzug:true},
+  lage:"PULL", respo:"ROOT", move:"backward",
+  axis:"AIV", io:"allOUT",
+  exec(){
+    if(this.lage!=="PULL") return "NO-PULL";
+    return {state:"ACTIVE",direction:"BACKWARD",
+      pyramide:this.pyramide,respo:this.respo,io:this.io,
+      axis:this.axis,pipeline:0,
+      port:{ma1:"none",ma2:"return",ma3:"collect"}};
+  }
+};
+const PULL = MAIN_PULL_PYRAMIDE.exec();
+console.log(PULL);
+out.textContent=JSON.stringify(PULL,null,2);
+</script>
